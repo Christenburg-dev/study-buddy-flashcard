@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="./styles/style.css">
+    <title>FlashCard</title>
+</head>
+<body>
+    <section class="box">
+        <h2>
+            Smart Flashcard Study Tool
+        </h2>
+
+        <div class="createDeck">
+            <div class="search"><i class="fa fa-search" aria-hidden="true"></i><input type="search" placeholder="search..." id="searchBox"></div>
+            <input type="text" placeholder="Enter a topic" id="createDeck">
+            <button id="add-Deck">
+                Create Subject
+            </button>
+            <div class="deckDiv">
+            <div class="deck">
+                <span>
+                    Select Subject</span>
+                <i class="fa fa-caret-up caretUp" aria-hidden="true"></i>
+            </div>
+            
+            <div class="allDeck hideDeck">
+            
+            </div>
+        </div>
+            <input type="text" placeholder="Type your question" id="question">
+            <input type="text" placeholder="Type your answer" id="answer">
+            
+            <button id="addCard">
+                Add card
+            </button>
+            <div class="cardInfo">
+                <span id="cardName"></span>
+                <span id="cardNum"></span>
+            </div>
+        </div>
+        <div class="displayCard">
+            <div class="currentCard">
+                <p>
+                    Select a Topic to Study
+                </p>
+            </div>
+            <div class="handleBtns">
+            <button id="flipCard">
+                Show Answer
+            </button>
+             <button id="shuffleCard">
+                Shuffle
+            </button>
+            <button id="nextCard">
+                Next Card
+            </button>
+            <button id="prevCard">
+                previous Card
+            </button>
+            <button class="edit">
+                Edit Q/A
+            </button>
+            <button id="deleteQA">
+             <i class="fa fa-trash" style="color: red;" aria-hidden="true"></i> Delete Q/A
+            </button>
+            <button id="delSub">
+               <i class="fa fa-trash" style="color: red;" aria-hidden="true"></i>  Delete Subject
+            </button>
+            <button id="clear">
+               <i class="fa fa-trash" style="color: red;" aria-hidden="true"></i>  Clear All
+            </button>
+            </div>
+           
+            <p>
+                Card:
+                <span id="currentIndex">
+                    0
+                </span>
+                <span>
+                    /
+                </span>
+                <span id="totalCard">
+                    0
+                </span>
+            </p>
+        </div>
+    </section>
+
+    <script src="./script/script.js"></script>
+</body>
+</html>
