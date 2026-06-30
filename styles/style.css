@@ -49,14 +49,21 @@ body{
             border: 1px solid #000;
             border-radius: 20px;
             padding: 5px;
+            display: flex;
+            height: 35px;
+            align-items: center;
 
             input{
                 border: none;
+                height: 30px;
+                width: 100%;
+
             }
         }
         input{
-            height: 35px;
+            min-height: 35px;
             width: 80%;
+            overflow-wrap: normal;
             padding: 5px;
             border-radius: 5px;
             border: 1px solid #000;
