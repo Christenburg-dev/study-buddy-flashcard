@@ -1,23 +1,23 @@
-let deckName = document.getElementById('createDeck');
-let question = document.getElementById('question');
-let answer = document.getElementById('answer');
-let allDeck = document.querySelector('.allDeck');
-let deck = document.querySelector('.deck');
-let addNewDeck = document.getElementById('add-Deck');
-let Fa = document.querySelector('.fa');
-let addCardBtn = document.getElementById('addCard');
-let currentCardBox = document.querySelector('.currentCard');
-let flipCard = document.getElementById('flipCard');
-let nextBtn = document.getElementById('nextCard');
+let deckName = document.getElementById("createDeck");
+let question = document.getElementById("question");
+let answer = document.getElementById("answer");
+let allDeck = document.querySelector(".allDeck");
+let deck = document.querySelector(".deck");
+let addNewDeck = document.getElementById("add-Deck");
+let Fa = document.querySelector(".fa");
+let addCardBtn = document.getElementById("addCard");
+let currentCardBox = document.querySelector(".currentCard");
+let flipCard = document.getElementById("flipCard");
+let nextBtn = document.getElementById("nextCard");
 let currentIndexDisplay = document.getElementById("currentIndex");
 let totalCardDisplay = document.getElementById("totalCard");
 let shuffleCard = document.getElementById("shuffleCard");
 let prevCard = document.getElementById("prevCard");
 let delSub = document.getElementById("delSub");
 let clear = document.getElementById("clear");
-let delQA = document.getElementById('deleteQA');
-let editCardBtn = document.querySelector('.edit');
-let searchBox = document.getElementById('searchBox');
+let delQA = document.getElementById("deleteQA");
+let editCardBtn = document.querySelector(".edit");
+let searchBox = document.getElementById("searchBox");
 let decks = JSON.parse(localStorage.getItem("flashCardDecks")) || [];
 let currentDeck = null;
 let currentCard = 0;
@@ -31,7 +31,8 @@ const updateCardCounter = () => {
   }
 
   totalCardDisplay.textContent = currentDeck.cards.length;
-  currentIndexDisplay.textContent = currentDeck.cards.length === 0 ? 0 : currentCard + 1;
+  currentIndexDisplay.textContent =
+    currentDeck.cards.length === 0 ? 0 : currentCard + 1;
 };
 
 const saveData = () => {
@@ -39,7 +40,7 @@ const saveData = () => {
 };
 
 const updateDeckHeader = (name = "Select Subject") => {
-  const headerText = deck.querySelector('span');
+  const headerText = deck.querySelector("span");
   if (headerText) {
     headerText.textContent = name;
   }
@@ -65,7 +66,11 @@ const showCard = () => {
   }
 
   const card = currentDeck.cards[currentCard];
-  currentCardBox.textContent = card ? (showingAnswer ? card.answer : card.question) : "No Q/A in this topic yet";
+  currentCardBox.textContent = card
+    ? showingAnswer
+      ? card.answer
+      : card.question
+    : "No Q/A in this topic yet";
 };
 
 const toggleHideDeck = () => {
@@ -74,22 +79,22 @@ const toggleHideDeck = () => {
     return;
   }
 
-  allDeck.classList.toggle('hideDeck');
-  Fa.classList.toggle('caretUp');
+  allDeck.classList.toggle("hideDeck");
+  Fa.classList.toggle("caretUp");
 };
 
 const renderDecks = () => {
   allDeck.innerHTML = "";
   decks.forEach((deckObject) => {
-    const p = document.createElement('p');
-    p.classList.add('deckList');
+    const p = document.createElement("p");
+    p.classList.add("deckList");
     p.textContent = `${deckObject.name} (${deckObject.cards.length})`;
     deckObject.element = p;
     p.addEventListener("click", () => {
       selectDeck(deckObject);
     });
     allDeck.appendChild(p);
-    const hr = document.createElement('hr');
+    const hr = document.createElement("hr");
     allDeck.appendChild(hr);
   });
 };
@@ -113,7 +118,7 @@ const selectDeck = (deckObject) => {
 const addDeck = () => {
   const name = deckName.value.trim();
   if (name === "") {
-    alert('Please create a topic first!');
+    alert("Please create a topic first!");
     deckName.value = "";
     return;
   }
@@ -133,7 +138,7 @@ const addDeck = () => {
 
 const addCard = () => {
   if (!currentDeck) {
-    alert('Select a Topic First!');
+    alert("Select a Topic First!");
     return;
   }
 
@@ -141,12 +146,12 @@ const addCard = () => {
   const answerValue = answer.value.trim();
 
   if (questionValue === "") {
-    alert('Type a question!');
+    alert("Type a question!");
     return;
   }
 
   if (answerValue === "") {
-    alert('Type an answer!');
+    alert("Type an answer!");
     return;
   }
 
@@ -166,7 +171,7 @@ const addCard = () => {
 const toggleQA = () => {
   if (!currentDeck) return;
   showingAnswer = !showingAnswer;
-  flipCard.textContent = showingAnswer ? 'Show Question' : 'Show Answer';
+  flipCard.textContent = showingAnswer ? "Show Question" : "Show Answer";
   showCard();
 };
 
@@ -274,14 +279,14 @@ const deleteCurrentDeck = () => {
 };
 
 const clearAll = () => {
-  localStorage.removeItem('flashCardDecks');
+  localStorage.removeItem("flashCardDecks");
   decks = [];
   currentDeck = null;
   currentCard = 0;
   showingAnswer = false;
   renderDecks();
   updateDeckHeader();
-  currentCardBox.textContent = 'Select a Topic to Study';
+  currentCardBox.textContent = "Select a Topic to Study";
   updateCardCounter();
 };
 
@@ -301,7 +306,10 @@ const searchCards = () => {
   const foundDeck = decks.find((deckItem) => {
     const deckNameMatch = deckItem.name.toLowerCase().includes(keyword);
     const cardMatch = deckItem.cards.some((card) => {
-      return card.question.toLowerCase().includes(keyword) || card.answer.toLowerCase().includes(keyword);
+      return (
+        card.question.toLowerCase().includes(keyword) ||
+        card.answer.toLowerCase().includes(keyword)
+      );
     });
 
     return deckNameMatch || cardMatch;
@@ -316,7 +324,10 @@ const searchCards = () => {
   }
 
   const foundCardIndex = foundDeck.cards.findIndex((card) => {
-    return card.question.toLowerCase().includes(keyword) || card.answer.toLowerCase().includes(keyword);
+    return (
+      card.question.toLowerCase().includes(keyword) ||
+      card.answer.toLowerCase().includes(keyword)
+    );
   });
 
   currentDeck = foundDeck;
@@ -327,18 +338,18 @@ const searchCards = () => {
   showCard();
 };
 
-addNewDeck.addEventListener('click', addDeck);
-deck.addEventListener('click', toggleHideDeck);
-addCardBtn.addEventListener('click', addCard);
-flipCard.addEventListener('click', toggleQA);
-nextBtn.addEventListener('click', nextCard);
-prevCard.addEventListener('click', previousCard);
-shuffleCard.addEventListener('click', shuffleCardFn);
+addNewDeck.addEventListener("click", addDeck);
+deck.addEventListener("click", toggleHideDeck);
+addCardBtn.addEventListener("click", addCard);
+flipCard.addEventListener("click", toggleQA);
+nextBtn.addEventListener("click", nextCard);
+prevCard.addEventListener("click", previousCard);
+shuffleCard.addEventListener("click", shuffleCardFn);
 delQA.addEventListener("click", deleteCurrentCard);
 editCardBtn.addEventListener("click", editCurrentCard);
-delSub.addEventListener('click', deleteCurrentDeck);
-clear.addEventListener('click', clearAll);
-searchBox.addEventListener('input', searchCards);
+delSub.addEventListener("click", deleteCurrentDeck);
+clear.addEventListener("click", clearAll);
+searchBox.addEventListener("input", searchCards);
 
 renderDecks();
 showCard();
